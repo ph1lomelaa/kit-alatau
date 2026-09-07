@@ -1,0 +1,532 @@
+[
+  {
+    "key": "bjj.side_control",
+    "discipline": "bjj",
+    "belt_level": "white",
+    "title": "Side Control — Удержание сбоку",
+    "parent": null,
+    "sort_order": 1,
+    "children": [
+      {
+        "key": "bjj.side_control.1",
+        "discipline": "bjj",
+        "belt_level": "white",
+        "title": "Атаки сверху",
+        "parent": "bjj.side_control",
+        "sort_order": 1,
+        "children": [
+          {
+            "key": "bjj.side_control.1.1",
+            "discipline": "bjj",
+            "belt_level": "white",
+            "title": "Americana",
+            "parent": "bjj.side_control.1",
+            "sort_order": 1,
+            "video_url": null
+          },
+          {
+            "key": "bjj.side_control.1.2",
+            "discipline": "bjj",
+            "belt_level": "white",
+            "title": "Kimura",
+            "parent": "bjj.side_control.1",
+            "sort_order": 2,
+            "video_url": null
+          },
+          {
+            "key": "bjj.side_control.1.3",
+            "discipline": "bjj",
+            "belt_level": "white",
+            "title": "Arm Bar",
+            "parent": "bjj.side_control.1",
+            "sort_order": 3,
+            "video_url": null
+          },
+          {
+            "key": "bjj.side_control.1.4",
+            "discipline": "bjj",
+            "belt_level": "white",
+            "title": "North-South Choke",
+            "parent": "bjj.side_control.1",
+            "sort_order": 4,
+            "video_url": null
+          }
+        ]
+      },
+      {
+        "key": "bjj.side_control.2",
+        "discipline": "bjj",
+        "belt_level": "white",
+        "title": "Защиты снизу",
+        "parent": "bjj.side_control",
+        "sort_order": 2,
+        "children": [
+          {
+            "key": "bjj.side_control.2.1",
+            "discipline": "bjj",
+            "belt_level": "white",
+            "title": "Frame & Shrimp",
+            "parent": "bjj.side_control.2",
+            "sort_order": 1,
+            "video_url": null
+          },
+          {
+            "key": "bjj.side_control.2.2",
+            "discipline": "bjj",
+            "belt_level": "white",
+            "title": "Granby Roll",
+            "parent": "bjj.side_control.2",
+            "sort_order": 2,
+            "video_url": null
+          },
+          {
+            "key": "bjj.side_control.2.3",
+            "discipline": "bjj",
+            "belt_level": "white",
+            "title": "Underhook Escape",
+            "parent": "bjj.side_control.2",
+            "sort_order": 3,
+            "video_url": null
+          }
+        ]
+      },
+      {
+        "key": "bjj.side_control.3",
+        "discipline": "bjj",
+        "belt_level": "white",
+        "title": "Свипы",
+        "parent": "bjj.side_control",
+        "sort_order": 3,
+        "children": [
+          {
+            "key": "bjj.side_control.3.1",
+            "discipline": "bjj",
+            "belt_level": "white",
+            "title": "Shrimp to Guard",
+            "parent": "bjj.side_control.3",
+            "sort_order": 1,
+            "video_url": null
+          },
+          {
+            "key": "bjj.side_control.3.2",
+            "discipline": "bjj",
+            "belt_level": "white",
+            "title": "Sit-up Sweep",
+            "parent": "bjj.side_control.3",
+            "sort_order": 2,
+            "video_url": null
+          },
+          {
+            "key": "bjj.side_control.3.3",
+            "discipline": "bjj",
+            "belt_level": "white",
+            "title": "Ghost Sweep",
+            "parent": "bjj.side_control.3",
+            "sort_order": 3,
+            "video_url": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "bjj.guard",
+    "discipline": "bjj",
+    "belt_level": "white",
+    "title": "Guard — Гард",
+    "parent": null,
+    "sort_order": 2,
+    "children": [
+      {
+        "key": "bjj.guard.1",
+        "discipline": "bjj",
+        "belt_level": "white",
+        "title": "Атаки снизу",
+        "parent": "bjj.guard",
+        "sort_order": 1,
+        "children": [
+          {
+            "key": "bjj.guard.1.1",
+            "discipline": "bjj",
+            "belt_level": "white",
+            "title": "Triangle Choke",
+            "parent": "bjj.guard.1",
+            "sort_order": 1,
+            "video_url": null
+          },
+          {
+            "key": "bjj.guard.1.2",
+            "discipline": "bjj",
+            "belt_level": "white",
+            "title": "Arm Bar from Guard",
+            "parent": "bjj.guard.1",
+            "sort_order": 2,
+            "video_url": null
+          },
+          {
+            "key": "bjj.guard.1.3",
+            "discipline": "bjj",
+            "belt_level": "white",
+            "title": "Omoplata",
+            "parent": "bjj.guard.1",
+            "sort_order": 3,
+            "video_url": null
+          },
+          {
+            "key": "bjj.guard.1.4",
+            "discipline": "bjj",
+            "belt_level": "white",
+            "title": "Guillotine",
+            "parent": "bjj.guard.1",
+            "sort_order": 4,
+            "video_url": null
+          }
+        ]
+      },
+      {
+        "key": "bjj.guard.2",
+        "discipline": "bjj",
+        "belt_level": "white",
+        "title": "Свипы",
+        "parent": "bjj.guard",
+        "sort_order": 2,
+        "children": [
+          {
+            "key": "bjj.guard.2.1",
+            "discipline": "bjj",
+            "belt_level": "white",
+            "title": "Scissor Sweep",
+            "parent": "bjj.guard.2",
+            "sort_order": 1,
+            "video_url": null
+          },
+          {
+            "key": "bjj.guard.2.2",
+            "discipline": "bjj",
+            "belt_level": "white",
+            "title": "Hip Bump Sweep",
+            "parent": "bjj.guard.2",
+            "sort_order": 2,
+            "video_url": null
+          },
+          {
+            "key": "bjj.guard.2.3",
+            "discipline": "bjj",
+            "belt_level": "white",
+            "title": "Pendulum Sweep",
+            "parent": "bjj.guard.2",
+            "sort_order": 3,
+            "video_url": null
+          }
+        ]
+      },
+      {
+        "key": "bjj.guard.3",
+        "discipline": "bjj",
+        "belt_level": "white",
+        "title": "Пассинги",
+        "parent": "bjj.guard",
+        "sort_order": 3,
+        "children": [
+          {
+            "key": "bjj.guard.3.1",
+            "discipline": "bjj",
+            "belt_level": "white",
+            "title": "Torreando Pass",
+            "parent": "bjj.guard.3",
+            "sort_order": 1,
+            "video_url": null
+          },
+          {
+            "key": "bjj.guard.3.2",
+            "discipline": "bjj",
+            "belt_level": "white",
+            "title": "Knee Slice",
+            "parent": "bjj.guard.3",
+            "sort_order": 2,
+            "video_url": null
+          },
+          {
+            "key": "bjj.guard.3.3",
+            "discipline": "bjj",
+            "belt_level": "white",
+            "title": "Leg Drag",
+            "parent": "bjj.guard.3",
+            "sort_order": 3,
+            "video_url": null
+          },
+          {
+            "key": "bjj.guard.3.4",
+            "discipline": "bjj",
+            "belt_level": "white",
+            "title": "Over-Under Pass",
+            "parent": "bjj.guard.3",
+            "sort_order": 4,
+            "video_url": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "bjj.mount",
+    "discipline": "bjj",
+    "belt_level": "white",
+    "title": "Mount — Маунт",
+    "parent": null,
+    "sort_order": 3,
+    "children": [
+      {
+        "key": "bjj.mount.1",
+        "discipline": "bjj",
+        "belt_level": "white",
+        "title": "Атаки сверху",
+        "parent": "bjj.mount",
+        "sort_order": 1,
+        "children": [
+          {
+            "key": "bjj.mount.1.1",
+            "discipline": "bjj",
+            "belt_level": "white",
+            "title": "Arm Bar from Mount",
+            "parent": "bjj.mount.1",
+            "sort_order": 1,
+            "video_url": null
+          },
+          {
+            "key": "bjj.mount.1.2",
+            "discipline": "bjj",
+            "belt_level": "white",
+            "title": "Cross Collar Choke",
+            "parent": "bjj.mount.1",
+            "sort_order": 2,
+            "video_url": null
+          },
+          {
+            "key": "bjj.mount.1.3",
+            "discipline": "bjj",
+            "belt_level": "white",
+            "title": "Ezekiel Choke",
+            "parent": "bjj.mount.1",
+            "sort_order": 3,
+            "video_url": null
+          }
+        ]
+      },
+      {
+        "key": "bjj.mount.2",
+        "discipline": "bjj",
+        "belt_level": "white",
+        "title": "Защиты снизу",
+        "parent": "bjj.mount",
+        "sort_order": 2,
+        "children": [
+          {
+            "key": "bjj.mount.2.1",
+            "discipline": "bjj",
+            "belt_level": "white",
+            "title": "Upa Bridge",
+            "parent": "bjj.mount.2",
+            "sort_order": 1,
+            "video_url": null
+          },
+          {
+            "key": "bjj.mount.2.2",
+            "discipline": "bjj",
+            "belt_level": "white",
+            "title": "Elbow-Knee Escape",
+            "parent": "bjj.mount.2",
+            "sort_order": 2,
+            "video_url": null
+          },
+          {
+            "key": "bjj.mount.2.3",
+            "discipline": "bjj",
+            "belt_level": "white",
+            "title": "Push & Roll",
+            "parent": "bjj.mount.2",
+            "sort_order": 3,
+            "video_url": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "bjj.back_control",
+    "discipline": "bjj",
+    "belt_level": "blue",
+    "title": "Back Control — Спина",
+    "parent": null,
+    "sort_order": 4,
+    "children": [
+      {
+        "key": "bjj.back_control.1",
+        "discipline": "bjj",
+        "belt_level": "blue",
+        "title": "Удушения",
+        "parent": "bjj.back_control",
+        "sort_order": 1,
+        "children": [
+          {
+            "key": "bjj.back_control.1.1",
+            "discipline": "bjj",
+            "belt_level": "blue",
+            "title": "Rear Naked Choke",
+            "parent": "bjj.back_control.1",
+            "sort_order": 1,
+            "video_url": null
+          },
+          {
+            "key": "bjj.back_control.1.2",
+            "discipline": "bjj",
+            "belt_level": "blue",
+            "title": "Bow & Arrow",
+            "parent": "bjj.back_control.1",
+            "sort_order": 2,
+            "video_url": null
+          },
+          {
+            "key": "bjj.back_control.1.3",
+            "discipline": "bjj",
+            "belt_level": "blue",
+            "title": "Collar Choke",
+            "parent": "bjj.back_control.1",
+            "sort_order": 3,
+            "video_url": null
+          }
+        ]
+      },
+      {
+        "key": "bjj.back_control.2",
+        "discipline": "bjj",
+        "belt_level": "blue",
+        "title": "Защиты",
+        "parent": "bjj.back_control",
+        "sort_order": 2,
+        "children": [
+          {
+            "key": "bjj.back_control.2.1",
+            "discipline": "bjj",
+            "belt_level": "blue",
+            "title": "Seat Belt Strip",
+            "parent": "bjj.back_control.2",
+            "sort_order": 1,
+            "video_url": null
+          },
+          {
+            "key": "bjj.back_control.2.2",
+            "discipline": "bjj",
+            "belt_level": "blue",
+            "title": "Hip Escape",
+            "parent": "bjj.back_control.2",
+            "sort_order": 2,
+            "video_url": null
+          },
+          {
+            "key": "bjj.back_control.2.3",
+            "discipline": "bjj",
+            "belt_level": "blue",
+            "title": "Roll Under",
+            "parent": "bjj.back_control.2",
+            "sort_order": 3,
+            "video_url": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "key": "bjj.takedowns",
+    "discipline": "bjj",
+    "belt_level": "blue",
+    "title": "Takedowns — Броски и переводы",
+    "parent": null,
+    "sort_order": 5,
+    "children": [
+      {
+        "key": "bjj.takedowns.1",
+        "discipline": "bjj",
+        "belt_level": "blue",
+        "title": "Броски",
+        "parent": "bjj.takedowns",
+        "sort_order": 1,
+        "children": [
+          {
+            "key": "bjj.takedowns.1.1",
+            "discipline": "bjj",
+            "belt_level": "blue",
+            "title": "Double Leg",
+            "parent": "bjj.takedowns.1",
+            "sort_order": 1,
+            "video_url": null
+          },
+          {
+            "key": "bjj.takedowns.1.2",
+            "discipline": "bjj",
+            "belt_level": "blue",
+            "title": "Single Leg",
+            "parent": "bjj.takedowns.1",
+            "sort_order": 2,
+            "video_url": null
+          },
+          {
+            "key": "bjj.takedowns.1.3",
+            "discipline": "bjj",
+            "belt_level": "blue",
+            "title": "Hip Throw",
+            "parent": "bjj.takedowns.1",
+            "sort_order": 3,
+            "video_url": null
+          },
+          {
+            "key": "bjj.takedowns.1.4",
+            "discipline": "bjj",
+            "belt_level": "blue",
+            "title": "Ankle Pick",
+            "parent": "bjj.takedowns.1",
+            "sort_order": 4,
+            "video_url": null
+          }
+        ]
+      },
+      {
+        "key": "bjj.takedowns.2",
+        "discipline": "bjj",
+        "belt_level": "blue",
+        "title": "Защиты",
+        "parent": "bjj.takedowns",
+        "sort_order": 2,
+        "children": [
+          {
+            "key": "bjj.takedowns.2.1",
+            "discipline": "bjj",
+            "belt_level": "blue",
+            "title": "Sprawl",
+            "parent": "bjj.takedowns.2",
+            "sort_order": 1,
+            "video_url": null
+          },
+          {
+            "key": "bjj.takedowns.2.2",
+            "discipline": "bjj",
+            "belt_level": "blue",
+            "title": "Whizzer",
+            "parent": "bjj.takedowns.2",
+            "sort_order": 2,
+            "video_url": null
+          },
+          {
+            "key": "bjj.takedowns.2.3",
+            "discipline": "bjj",
+            "belt_level": "blue",
+            "title": "Snap Down",
+            "parent": "bjj.takedowns.2",
+            "sort_order": 3,
+            "video_url": null
+          }
+        ]
+      }
+    ]
+  }
+]

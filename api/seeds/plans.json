@@ -1,0 +1,38 @@
+[
+  {
+    "code": "trial",
+    "name": "Пробная тренировка",
+    "sessions_per_week": null,
+    "duration_days": 1,
+    "price_kzt": 0,
+    "description": "Первое занятие бесплатно. Оформляется как разовый визит.",
+    "sort_order": 1
+  },
+  {
+    "code": "month-3",
+    "name": "Месяц — 3 раза в неделю",
+    "sessions_per_week": 3,
+    "duration_days": 30,
+    "price_kzt": 25000,
+    "description": "Основной абонемент: занятия по своей группе трижды в неделю.",
+    "sort_order": 2
+  },
+  {
+    "code": "month-unlimited",
+    "name": "Месяц — безлимит",
+    "sessions_per_week": null,
+    "duration_days": 30,
+    "price_kzt": 35000,
+    "description": "Все группы своей возрастной категории без ограничения по числу занятий.",
+    "sort_order": 3
+  },
+  {
+    "code": "month-kids",
+    "name": "Детский месяц — 3 раза в неделю",
+    "sessions_per_week": 3,
+    "duration_days": 30,
+    "price_kzt": 20000,
+    "description": "Детские группы BJJ и грэпплинга.",
+    "sort_order": 4
+  }
+]

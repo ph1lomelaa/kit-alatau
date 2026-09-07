@@ -1,0 +1,17 @@
+[
+  { "group": "grappling-kids",   "weekday": 0, "start_time": "19:00", "duration_min": 60 },
+  { "group": "grappling-kids",   "weekday": 2, "start_time": "19:00", "duration_min": 60 },
+  { "group": "grappling-kids",   "weekday": 4, "start_time": "19:00", "duration_min": 60 },
+
+  { "group": "grappling-adults", "weekday": 0, "start_time": "20:00", "duration_min": 90 },
+  { "group": "grappling-adults", "weekday": 2, "start_time": "20:00", "duration_min": 90 },
+  { "group": "grappling-adults", "weekday": 4, "start_time": "20:00", "duration_min": 90 },
+
+  { "group": "bjj-kids",         "weekday": 1, "start_time": "19:00", "duration_min": 60 },
+  { "group": "bjj-kids",         "weekday": 3, "start_time": "19:00", "duration_min": 60 },
+  { "group": "bjj-kids",         "weekday": 5, "start_time": "19:00", "duration_min": 60 },
+
+  { "group": "bjj-adults",       "weekday": 1, "start_time": "20:00", "duration_min": 90 },
+  { "group": "bjj-adults",       "weekday": 3, "start_time": "20:00", "duration_min": 90 },
+  { "group": "bjj-adults",       "weekday": 5, "start_time": "20:00", "duration_min": 90 }
+]

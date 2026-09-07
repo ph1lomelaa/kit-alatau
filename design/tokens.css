@@ -1,0 +1,122 @@
+/* Kazakhstan Top Team — дизайн-токены
+   Единственный источник цвета, шрифта и ритма. Ни один компонент
+   не задаёт цвет напрямую — только через переменные отсюда.
+   Продукт тёмный по умолчанию: светлой темы не предусмотрено. */
+
+:root {
+  /* ---------- Поверхности ---------- */
+  --bg:              #0B0B0C;  /* почти чёрный: фото сохраняют глубину теней */
+  --surface:         #141417;  /* карточки, панели */
+  --surface-raised:  #1C1C21;  /* модалки, выпадающие списки */
+  --border:          #26262B;
+  --border-strong:   #3A3A42;  /* границы полей ввода в фокусе */
+
+  /* ---------- Текст ---------- */
+  --text:            #F5F5F4;
+  --text-secondary:  #A1A1A6;
+  --text-muted:      #6E6E76;  /* только для неактивного, не для смысла */
+  --text-on-accent:  #FFFFFF;
+
+  /* ---------- Акцент ----------
+     Запасной вариант до утверждения логотипа клуба. */
+  --accent:          #C1121F;
+  --accent-hover:    #E01B2B;
+  --accent-dim:      #7A0C14;
+
+  /* ---------- Статусы ----------
+     Цвет никогда не единственный носитель смысла: рядом всегда подпись. */
+  --ok:              #2FA96B;
+  --warn:            #D98A2B;
+  --danger:          #D93A3A;
+  --info:            #3B82F6;
+
+  /* ---------- Пояса ----------
+     Смысловая палитра, не зависит от акцента клуба. */
+  --belt-white:      #E8E6E1;
+  --belt-blue:       #2563EB;
+  --belt-purple:     #7C3AED;
+  --belt-brown:      #78350F;
+  --belt-black:      #18181B;
+  --belt-black-edge: #C1121F;  /* красная полоса: сплошной чёрный на тёмном фоне не читается */
+
+  /* ---------- Типографика ---------- */
+  --font-display: 'Oswald', 'Archivo Narrow', 'Helvetica Neue', sans-serif;
+  --font-body:    'Inter', -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono:    ui-monospace, 'SF Mono', Menlo, monospace;
+
+  /* Витрина: перепад кеглей намеренно резкий, промежуточных мало */
+  --display-xl: clamp(2.75rem, 9vw, 6rem);
+  --display-l:  clamp(2rem, 5.5vw, 3.5rem);
+  --display-m:  clamp(1.5rem, 3.5vw, 2.25rem);
+
+  /* Интерфейс: шаг 1.125–1.25, плотнее и предсказуемее */
+  --text-xs:    0.75rem;
+  --text-sm:    0.875rem;
+  --text-base:  1rem;
+  --text-lg:    1.125rem;
+  --text-xl:    1.25rem;
+  --text-2xl:   1.5rem;
+
+  --leading-tight:  1.1;   /* крупные заголовки */
+  --leading-snug:   1.35;  /* подзаголовки, таблицы */
+  --leading-normal: 1.6;   /* основной текст */
+
+  --tracking-display: 0.02em;  /* верхний регистр требует разрядки */
+  --tracking-label:   0.08em;  /* мелкие подписи капсом */
+
+  --weight-regular: 400;
+  --weight-medium:  500;
+  --weight-bold:    700;
+
+  /* ---------- Ритм ----------
+     Шаг 4px. Между смысловыми блоками много воздуха, внутри блока плотно. */
+  --space-1:  0.25rem;
+  --space-2:  0.5rem;
+  --space-3:  0.75rem;
+  --space-4:  1rem;
+  --space-6:  1.5rem;
+  --space-8:  2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-24: 6rem;
+  --space-32: 8rem;
+
+  /* Вертикальные отступы секций: витрина дышит, кабинет — нет */
+  --section-public: clamp(4rem, 10vw, 8rem);
+  --section-app:    var(--space-8);
+
+  /* ---------- Раскладка ---------- */
+  --container:       1200px;
+  --container-text:  680px;  /* предел читаемости строки */
+  --gutter:          1.25rem;
+  --gutter-wide:     2rem;
+
+  --radius-sm: 4px;
+  --radius:    8px;
+  --radius-lg: 16px;
+  --radius-full: 999px;
+
+  --tap-target: 44px;  /* минимум для пальца, критично для чек-ина */
+
+  /* ---------- Прочее ---------- */
+  --shadow:      0 2px 8px rgb(0 0 0 / 0.4);
+  --shadow-lg:   0 12px 32px rgb(0 0 0 / 0.55);
+  --ring:        0 0 0 2px var(--bg), 0 0 0 4px var(--accent);
+  --transition:  160ms cubic-bezier(0.4, 0, 0.2, 1);
+
+  --header-h:    64px;
+  --tabbar-h:    64px;  /* нижняя навигация кабинета */
+}
+
+/* Ширина контейнера и отступы — единственная точка перелома 768px,
+   как в референсе: макет двухрежимный, без промежуточных состояний. */
+@media (min-width: 768px) {
+  :root {
+    --gutter: var(--gutter-wide);
+  }
+}
+
+/* Уважаем системную настройку: анимации отключаются полностью */
+@media (prefers-reduced-motion: reduce) {
+  :root { --transition: 0ms; }
+}

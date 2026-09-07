@@ -1,0 +1,15 @@
+.env
+.env.local
+*.pyc
+__pycache__/
+.venv/
+.pytest_cache/
+.ruff_cache/
+node_modules/
+.next/
+out/
+.DS_Store
+*.log
+
+# Зеркало референса — 200+ МБ чужого сайта, в репозиторий не идёт.
+reference/dojo-mirror/

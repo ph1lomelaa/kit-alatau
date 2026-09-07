@@ -1,0 +1,14 @@
+[
+  {
+    "code": "bjj",
+    "name": "Бразильское джиу-джитсу",
+    "description": "Работа в ги: пояса от белого до чёрного, полная программа партера и стойки.",
+    "sort_order": 1
+  },
+  {
+    "code": "grappling",
+    "name": "Грэпплинг",
+    "description": "Борьба без ги. Уровни Beginner — Intermediate — Advanced вместо поясов.",
+    "sort_order": 2
+  }
+]

@@ -1,0 +1,37 @@
+[
+  { "discipline": "bjj", "belt_code": "white",  "code": "mat_hours",   "title": "Часы на татами",      "unit": "hours",          "required_value": 100, "sort_order": 1 },
+  { "discipline": "bjj", "belt_code": "white",  "code": "attendance",  "title": "Посещаемость",        "unit": "attendance_pct", "required_value": 70,  "sort_order": 2 },
+  { "discipline": "bjj", "belt_code": "white",  "code": "topics",      "title": "Освоено техник",      "unit": "topics_ratio",   "required_value": 30,  "sort_order": 3 },
+  { "discipline": "bjj", "belt_code": "white",  "code": "months",      "title": "Время в поясе",       "unit": "months_in_belt", "required_value": 12,  "sort_order": 4 },
+  { "discipline": "bjj", "belt_code": "white",  "code": "competitions","title": "Соревнования",        "unit": "competitions",   "required_value": 1,   "sort_order": 5 },
+
+  { "discipline": "bjj", "belt_code": "blue",   "code": "mat_hours",   "title": "Часы на татами",      "unit": "hours",          "required_value": 250, "sort_order": 1 },
+  { "discipline": "bjj", "belt_code": "blue",   "code": "attendance",  "title": "Посещаемость",        "unit": "attendance_pct", "required_value": 75,  "sort_order": 2 },
+  { "discipline": "bjj", "belt_code": "blue",   "code": "topics",      "title": "Освоено техник",      "unit": "topics_ratio",   "required_value": 55,  "sort_order": 3 },
+  { "discipline": "bjj", "belt_code": "blue",   "code": "months",      "title": "Время в поясе",       "unit": "months_in_belt", "required_value": 24,  "sort_order": 4 },
+  { "discipline": "bjj", "belt_code": "blue",   "code": "competitions","title": "Соревнования",        "unit": "competitions",   "required_value": 2,   "sort_order": 5 },
+
+  { "discipline": "bjj", "belt_code": "purple", "code": "mat_hours",   "title": "Часы на татами",      "unit": "hours",          "required_value": 400, "sort_order": 1 },
+  { "discipline": "bjj", "belt_code": "purple", "code": "attendance",  "title": "Посещаемость",        "unit": "attendance_pct", "required_value": 80,  "sort_order": 2 },
+  { "discipline": "bjj", "belt_code": "purple", "code": "topics",      "title": "Освоено техник",      "unit": "topics_ratio",   "required_value": 80,  "sort_order": 3 },
+  { "discipline": "bjj", "belt_code": "purple", "code": "months",      "title": "Время в поясе",       "unit": "months_in_belt", "required_value": 36,  "sort_order": 4 },
+  { "discipline": "bjj", "belt_code": "purple", "code": "competitions","title": "Соревнования",        "unit": "competitions",   "required_value": 3,   "sort_order": 5 },
+
+  { "discipline": "bjj", "belt_code": "brown",  "code": "mat_hours",   "title": "Часы на татами",      "unit": "hours",          "required_value": 600, "sort_order": 1 },
+  { "discipline": "bjj", "belt_code": "brown",  "code": "attendance",  "title": "Посещаемость",        "unit": "attendance_pct", "required_value": 85,  "sort_order": 2 },
+  { "discipline": "bjj", "belt_code": "brown",  "code": "topics",      "title": "Освоено техник",      "unit": "topics_ratio",   "required_value": 90,  "sort_order": 3 },
+  { "discipline": "bjj", "belt_code": "brown",  "code": "months",      "title": "Время в поясе",       "unit": "months_in_belt", "required_value": 48,  "sort_order": 4 },
+  { "discipline": "bjj", "belt_code": "brown",  "code": "competitions","title": "Соревнования",        "unit": "competitions",   "required_value": 5,   "sort_order": 5 },
+
+  { "discipline": "grappling", "belt_code": "beginner",     "code": "mat_hours",   "title": "Часы на татами", "unit": "hours",          "required_value": 80,  "sort_order": 1 },
+  { "discipline": "grappling", "belt_code": "beginner",     "code": "attendance",  "title": "Посещаемость",   "unit": "attendance_pct", "required_value": 70,  "sort_order": 2 },
+  { "discipline": "grappling", "belt_code": "beginner",     "code": "topics",      "title": "Освоено техник", "unit": "topics_ratio",   "required_value": 25,  "sort_order": 3 },
+  { "discipline": "grappling", "belt_code": "beginner",     "code": "months",      "title": "Время на уровне","unit": "months_in_belt", "required_value": 12,  "sort_order": 4 },
+  { "discipline": "grappling", "belt_code": "beginner",     "code": "competitions","title": "Соревнования",   "unit": "competitions",   "required_value": 1,   "sort_order": 5 },
+
+  { "discipline": "grappling", "belt_code": "intermediate", "code": "mat_hours",   "title": "Часы на татами", "unit": "hours",          "required_value": 400, "sort_order": 1 },
+  { "discipline": "grappling", "belt_code": "intermediate", "code": "attendance",  "title": "Посещаемость",   "unit": "attendance_pct", "required_value": 85,  "sort_order": 2 },
+  { "discipline": "grappling", "belt_code": "intermediate", "code": "topics",      "title": "Освоено техник", "unit": "topics_ratio",   "required_value": 75,  "sort_order": 3 },
+  { "discipline": "grappling", "belt_code": "intermediate", "code": "months",      "title": "Время на уровне","unit": "months_in_belt", "required_value": 48,  "sort_order": 4 },
+  { "discipline": "grappling", "belt_code": "intermediate", "code": "competitions","title": "Соревнования",   "unit": "competitions",   "required_value": 5,   "sort_order": 5 }
+]

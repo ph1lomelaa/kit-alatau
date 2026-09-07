@@ -1,0 +1,17 @@
+[
+  { "discipline": "bjj", "code": "white",  "name": "Белый",       "order_index": 1, "color_hex": "#E8E6E1", "max_stripes": 4, "is_kids": false },
+  { "discipline": "bjj", "code": "blue",   "name": "Синий",       "order_index": 2, "color_hex": "#2563EB", "max_stripes": 4, "is_kids": false },
+  { "discipline": "bjj", "code": "purple", "name": "Фиолетовый",  "order_index": 3, "color_hex": "#7C3AED", "max_stripes": 4, "is_kids": false },
+  { "discipline": "bjj", "code": "brown",  "name": "Коричневый",  "order_index": 4, "color_hex": "#78350F", "max_stripes": 4, "is_kids": false },
+  { "discipline": "bjj", "code": "black",  "name": "Чёрный",      "order_index": 5, "color_hex": "#18181B", "max_stripes": 6, "is_kids": false },
+
+  { "discipline": "bjj", "code": "kids_white",  "name": "Белый (дети)",  "order_index": 1, "color_hex": "#E8E6E1", "max_stripes": 4, "is_kids": true },
+  { "discipline": "bjj", "code": "kids_grey",   "name": "Серый",         "order_index": 2, "color_hex": "#9CA3AF", "max_stripes": 4, "is_kids": true },
+  { "discipline": "bjj", "code": "kids_yellow", "name": "Жёлтый",        "order_index": 3, "color_hex": "#EAB308", "max_stripes": 4, "is_kids": true },
+  { "discipline": "bjj", "code": "kids_orange", "name": "Оранжевый",     "order_index": 4, "color_hex": "#EA580C", "max_stripes": 4, "is_kids": true },
+  { "discipline": "bjj", "code": "kids_green",  "name": "Зелёный",       "order_index": 5, "color_hex": "#16A34A", "max_stripes": 4, "is_kids": true },
+
+  { "discipline": "grappling", "code": "beginner",     "name": "Beginner",     "order_index": 1, "color_hex": "#2FA96B", "max_stripes": 0, "is_kids": false },
+  { "discipline": "grappling", "code": "intermediate", "name": "Intermediate", "order_index": 2, "color_hex": "#D98A2B", "max_stripes": 0, "is_kids": false },
+  { "discipline": "grappling", "code": "advanced",     "name": "Advanced",     "order_index": 3, "color_hex": "#D93A3A", "max_stripes": 0, "is_kids": false }
+]

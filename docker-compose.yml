@@ -1,0 +1,57 @@
+# Локальная среда разработки: Postgres, FastAPI, Next.js.
+# Продакшен собирается иначе — здесь всё с hot-reload и открытыми портами.
+
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: ktt-db
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-ktt}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-ktt}
+      POSTGRES_DB: ${POSTGRES_DB:-ktt}
+    ports:
+      - "${POSTGRES_PORT:-5433}:5432"   # 5433 снаружи: 5432 обычно занят локальным Postgres
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-ktt} -d ${POSTGRES_DB:-ktt}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    build: ./api
+    container_name: ktt-api
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-ktt}:${POSTGRES_PASSWORD:-ktt}@db:5432/${POSTGRES_DB:-ktt}
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./api:/app
+    depends_on:
+      db:
+        condition: service_healthy
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+
+  web:
+    build:
+      context: ./web
+      dockerfile: Dockerfile.dev
+    container_name: ktt-web
+    environment:
+      NEXT_PUBLIC_API_URL: http://localhost:8000
+      WATCHPACK_POLLING: "true"
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./web:/app
+      - /app/node_modules      # контейнерные node_modules не затираются хостовыми
+      - /app/.next
+    depends_on:
+      - api
+    command: npm run dev
+
+volumes:
+  db_data:
