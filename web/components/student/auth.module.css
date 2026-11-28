@@ -1,0 +1,117 @@
+.card { width: 100%; max-width: 420px; }
+
+/* Знак клуба — голубой кружок, как кнопка чек-ина в меню. */
+.brand {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  margin-bottom: var(--space-6);
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-weight: var(--weight-bold);
+  font-size: 15px;
+  letter-spacing: 0.02em;
+}
+
+.title {
+  font-size: 30px;
+  font-weight: var(--weight-bold);
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+}
+.sub {
+  margin-top: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+
+.form {
+  display: grid;
+  gap: var(--space-4);
+  margin-top: var(--space-8);
+}
+
+.field { display: grid; gap: var(--space-2); }
+
+.label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.input {
+  width: 100%;
+  min-height: var(--tap-target);
+  padding: 10px 12px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  font-size: 16px;
+  color: var(--text);
+  transition: border-color var(--transition);
+}
+.input:hover { border-color: var(--border-strong); }
+.input:focus { border-color: var(--accent); outline: none; }
+.invalid { border-color: var(--danger); }
+
+.hint { font-size: var(--text-xs); color: var(--text-muted); }
+.error { font-size: var(--text-xs); color: var(--danger); }
+
+.consent {
+  display: flex;
+  gap: var(--space-3);
+  align-items: flex-start;
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+.consent input {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  flex: none;
+  accent-color: var(--accent-strong);
+}
+
+.switch {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  margin-top: var(--space-6);
+  padding: var(--space-2);
+  background: none;
+  border: none;
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+.switch:hover { color: var(--text); }
+
+.google { margin-top: var(--space-6); display: grid; gap: var(--space-3); min-width: 0; }
+
+/* ---------- Регистрация по шагам ---------- */
+.card { display: grid; gap: var(--space-4); }
+.card > .form { margin-top: var(--space-2); }
+.dots { display: flex; gap: 6px; }
+.dots i { flex: 1; height: 4px; border-radius: 99px; background: var(--border); }
+.dots i.dotOn { background: var(--accent); }
+
+.opts { display: grid; gap: 8px; }
+.opt {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 12px;
+  align-items: center;
+  width: 100%;
+  min-height: 56px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1.5px solid var(--border);
+  text-align: left;
+}
+.opt b { display: block; font-weight: 600; }
+.opt[aria-checked='true'] { border-color: var(--accent); background: var(--accent-wash); }
+.radio { width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--border); }
+.opt[aria-checked='true'] .radio { border: 6px solid var(--accent-strong); }
+.optSub { display: block; margin-top: 2px; font-size: 13px; color: var(--text-secondary); }

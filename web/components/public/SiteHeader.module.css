@@ -1,0 +1,105 @@
+/* Шапка витрины. Поверх hero она прозрачная — фотография должна
+   упираться в верх экрана, как в референсе. */
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  height: var(--header-h);
+  display: flex;
+  align-items: center;
+  /* Референс держит шапку белой поверх любой секции. */
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em; /* пробел перед «·» во flex съедается */
+  min-height: var(--tap-target);
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking-display);
+  text-transform: uppercase;
+  line-height: 1;
+  white-space: nowrap;
+}
+.logoMark { color: var(--accent-strong); }
+.logoFull { display: none; }
+
+.nav {
+  display: none;
+  gap: var(--space-4);
+}
+/* 1024 — это и планшет в альбоме, то есть палец: высота ссылки 48px. */
+.navLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-target);
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  white-space: nowrap;
+  transition: color var(--transition);
+}
+.navLink:hover { color: var(--text); }
+.navLinkActive { color: var(--text); }
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+/* У референса перелом один — 768px. Русские подписи длиннее английских:
+   на планшете в портрете меню + полный логотип + две кнопки не влезают
+   (замер: +110px при 768), поэтому строка меню переезжает в шапку с 1024px. */
+@media (min-width: 768px) {
+  .logoFull { display: inline; }
+}
+@media (min-width: 1024px) {
+  .nav { display: flex; }
+  /* 1024–1279: меню, полный логотип и две кнопки вместе шире экрана на 2px. */
+  .logoFull { display: none; }
+}
+@media (min-width: 1280px) {
+  .nav { gap: var(--space-6); }
+  .logoFull { display: inline; }
+}
+
+/* Телефон и планшет в портрете: навигация — лента под шапкой.
+   Гамбургер ради пяти ссылок — лишний тап. */
+.mobileNav {
+  display: flex;
+  gap: var(--space-2);
+  overflow-x: auto;
+  border-bottom: 1px solid var(--border);
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.mobileNav::-webkit-scrollbar { display: none; }
+.mobileNav .navLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-target);
+  padding-inline: var(--space-2);
+  white-space: nowrap;
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-label);
+}
+.mobileNav .navLink:first-child { padding-left: 0; }
+
+@media (min-width: 1024px) {
+  .mobileNav { display: none; }
+}

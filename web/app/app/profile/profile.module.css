@@ -1,0 +1,6 @@
+/* Карточка участника — тёмная, как членская карта клуба. */
+.member { gap: 6px; padding: 20px; }
+.club { font-size: var(--text-xs); color: rgb(255 255 255 / 0.6); }
+.beltName { font-size: var(--text-sm); color: rgb(255 255 255 / 0.75); }
+.belt { display: block; width: 120px; margin-top: 4px; }
+.since { margin-top: 8px; font-size: var(--text-xs); color: rgb(255 255 255 / 0.6); }

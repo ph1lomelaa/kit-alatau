@@ -1,0 +1,17 @@
+.next { display: grid; gap: 4px; padding-top: var(--space-2); color: inherit; }
+.time { margin-top: 4px; font-size: 76px; letter-spacing: -0.04em; color: var(--accent-strong); }
+.group { margin-top: 6px; font-size: 22px; font-weight: 600; letter-spacing: -0.02em; }
+
+.progress {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 28px 0 8px;
+  border-top: 1px solid var(--border);
+  text-align: center;
+  color: inherit;
+}
+.progress > div { justify-self: stretch; text-align: left; }
+.belt { display: block; width: 100%; max-width: 280px; margin-top: var(--space-2); }
+.beltName { font-size: 20px; font-weight: var(--weight-bold); letter-spacing: -0.02em; }

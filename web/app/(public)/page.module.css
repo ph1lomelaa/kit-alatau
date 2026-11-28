@@ -1,0 +1,46 @@
+/* Главная. Ритм референса: между смысловыми блоками много воздуха,
+   внутри блока плотно. */
+
+.afterHeading { margin-top: var(--space-12); }
+
+/* Блок заявки: форма и текст рядом на десктопе, друг под другом на мобильном. */
+.trial {
+  display: grid;
+  gap: var(--space-12);
+  align-items: start;
+}
+@media (min-width: 768px) {
+  .trial { grid-template-columns: 1fr 1fr; gap: var(--space-16); }
+}
+
+.steps {
+  display: grid;
+  gap: var(--space-6);
+  margin-top: var(--space-8);
+  counter-reset: step;
+}
+.step {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-4);
+  align-items: baseline;
+}
+.step::before {
+  counter-increment: step;
+  content: counter(step);
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  color: var(--accent-strong);
+}
+.stepTitle { font-weight: var(--weight-medium); }
+.stepText {
+  margin-top: var(--space-1);
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+
+.scheduleFoot {
+  margin-top: var(--space-8);
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}

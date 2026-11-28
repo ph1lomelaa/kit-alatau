@@ -1,0 +1,22 @@
+.doc { color: var(--text-secondary); }
+.doc h2 {
+  margin-top: var(--space-12);
+  margin-bottom: var(--space-4);
+  font-size: var(--text-xl);
+  color: var(--text);
+  text-transform: uppercase;
+}
+.doc p + p { margin-top: var(--space-4); }
+
+.title {
+  font-size: var(--display-l);
+  color: var(--text);
+  text-transform: uppercase;
+}
+.meta {
+  margin-top: var(--space-4);
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--warn);
+}

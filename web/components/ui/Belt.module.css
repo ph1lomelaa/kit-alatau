@@ -1,0 +1,80 @@
+/* Пояс — всегда карточка с полосой, а не цветной кружок.
+   На светлом фоне пропадает белый пояс, на инверсной полосе — чёрный,
+   поэтому обводка задана токеном и меняется вместе с фоном. */
+
+.belt {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-4) var(--space-2) var(--space-3);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.bar {
+  width: 8px;
+  align-self: stretch;
+  min-height: 22px;
+  border-radius: var(--radius-sm);
+  box-shadow: inset 0 0 0 1px var(--belt-edge);
+}
+
+/* Красная поперечина чёрного пояса — деталь, по которой его узнают.
+   На светлом фоне чёрный читается сам, но поперечина остаётся: она несёт
+   смысл, а не решает задачу контраста. */
+.bar.black { position: relative; overflow: hidden; }
+.bar.black::after {
+  content: '';
+  position: absolute;
+  inset: 55% 0 20% 0;
+  background: #C1121F;
+}
+
+.name {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+}
+
+.stripes {
+  display: flex;
+  gap: 3px;
+  margin-left: var(--space-1);
+}
+.stripe {
+  width: 3px;
+  height: 14px;
+  background: var(--text);
+  border-radius: 1px;
+}
+.stripeEmpty { background: var(--border); }
+
+/* ---------- BeltBar: пояс целиком ---------- */
+.real {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 26px;
+  border-radius: 4px;
+  background: var(--c);
+  box-shadow: inset 0 -5px 0 rgb(0 0 0 / 0.1);
+}
+.real.light { box-shadow: inset 0 -5px 0 rgb(0 0 0 / 0.04), inset 0 0 0 1.5px var(--belt-edge); }
+.patch {
+  position: absolute;
+  inset: 0 9% 0 auto;
+  width: 26%;
+  display: flex;
+  justify-content: flex-end;
+  gap: 5px;
+  padding: 0 7px;
+  background: #121212;
+}
+.patchRed { background: #C8102E; }
+.patch i { display: block; width: 5px; background: #fff; }
+
+.lg { height: 38px; }
+.lg .patch i { width: 7px; }
+.xs { height: 12px; border-radius: 3px; }
+.xs .patch { gap: 2px; padding: 0 3px; }
+.xs .patch i { width: 2px; }

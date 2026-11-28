@@ -1,0 +1,32 @@
+.wrap { display: grid; gap: 18px; }
+.label { font-size: 13px; font-weight: 600; color: var(--text-secondary); }
+
+.belts { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 6px; }
+.belt {
+  display: grid;
+  gap: 6px;
+  justify-items: center;
+  min-height: 56px;
+  padding: 10px 6px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-align: center;
+}
+.belt[aria-checked='true'] { border-color: var(--accent); background: var(--accent-wash); color: var(--text); }
+
+.stripes { display: flex; gap: 8px; }
+.stripes button {
+  flex: 1;
+  min-height: 48px;
+  border-radius: 12px;
+  background: var(--surface-sunken);
+  font-weight: var(--weight-bold);
+  font-size: 18px;
+  text-align: center;
+}
+.stripes button[aria-checked='true'] { background: var(--text); color: #fff; }
+
+.preview { padding: 4px 0; }

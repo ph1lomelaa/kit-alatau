@@ -1,0 +1,58 @@
+/* Бегущая строка. Приём референса: полоса гигантского текста,
+   которая непрерывно едет поперёк экрана и держит ритм между блоками. */
+
+.marquee {
+  position: relative;
+  overflow: hidden;
+  padding-block: var(--space-6);
+  border-block: 1px solid var(--border);
+  user-select: none;
+}
+.marqueeBare { border: none; padding-block: 0; }
+
+.track {
+  display: flex;
+  width: max-content;
+  animation: slide var(--marquee-duration, 32s) linear infinite;
+}
+
+/* Две одинаковые копии подряд: когда первая уезжает ровно на свою
+   ширину, вторая стоит на её месте — стык не виден. */
+@keyframes slide {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+.group {
+  display: flex;
+  flex: none;
+  align-items: center;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  padding-right: var(--space-8);
+  font-family: var(--font-display);
+  font-size: var(--marquee-size, var(--display-m));
+  font-weight: var(--weight-black);
+  line-height: 1;
+  letter-spacing: var(--tracking-display);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.sep { color: var(--accent-strong); }
+
+/* Контурный вариант — вторая строка в паре, чтобы полоса не была сплошной массой. */
+.outline {
+  color: transparent;
+  -webkit-text-stroke: 1px var(--border-strong);
+}
+
+.reverse .track { animation-direction: reverse; }
+
+@media (prefers-reduced-motion: reduce) {
+  .track { animation: none; }
+}

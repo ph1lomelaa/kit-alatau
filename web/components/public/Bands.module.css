@@ -1,0 +1,149 @@
+/* Полноширинные блоки витрины — основной строительный элемент референса:
+   фотография во всю ширину, поверх неё одна крупная строка и один CTA. */
+
+/* ---------- Гигантский призыв в два слова ---------- */
+.shout {
+  position: relative;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding-block: clamp(5rem, 16vw, 12rem);
+  overflow: hidden;
+}
+/* Разворот-призыв у референса — чистая чёрная заливка, без фотографии. */
+.shoutMedia {
+  position: absolute;
+  inset: 0;
+  background: var(--bg);
+}
+.shoutInner { position: relative; }
+
+/* Два слова друг под другом, во всю ширину контейнера — в референсе
+   это «FREE / TRIAL». Второе слово контурное: получается глубина
+   без единой лишней детали. */
+.shoutWord {
+  display: block;
+  font-size: var(--display-2xl);
+  font-weight: var(--weight-black);
+  line-height: var(--leading-none);
+  letter-spacing: var(--tracking-tight);
+  text-transform: uppercase;
+}
+.shoutWordOutline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--text);
+}
+@supports not (-webkit-text-stroke: 1px red) {
+  /* Обводки нет — показываем приглушённой заливкой, а не невидимым текстом. */
+  .shoutWordOutline { color: var(--text-muted); }
+}
+.shoutText {
+  max-width: 46ch;
+  margin: var(--space-8) auto 0;
+  color: var(--text-secondary);
+}
+.shoutActions { margin-top: var(--space-12); }
+
+/* ---------- Блок программы ---------- */
+.program {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  color: var(--text);
+  min-height: clamp(420px, 70vh, 680px);
+  overflow: hidden;
+  border-bottom: 1px solid var(--border);
+}
+.programMedia {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(100% 90% at 30% 20%, #2a2a2a 0%, #060606 76%),
+    repeating-linear-gradient(115deg, transparent 0 28px, rgb(255 255 255 / 0.03) 28px 56px);
+  transition: transform 600ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+.program:hover .programMedia { transform: scale(1.03); }
+.programMedia[style*='--photo'] {
+  background-image: var(--photo);
+  background-size: cover;
+  background-position: center;
+}
+
+/* Пока снимков зала нет, слот показывает фактуру и подпись. Пустая рамка
+   честнее стокового кадра: видно, что здесь нужен настоящий снимок. */
+.programMedia::after {
+  content: 'ФОТО ЗАЛА';
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: var(--text-xs);
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.3em;
+  color: rgb(255 255 255 / 0.07);
+}
+.programMedia[style*='--photo']::after { content: none; }
+
+/* Ровная заливка, как у референса. Градиент читался мягче, но исходник
+   кладёт именно плоские 50% — с ним заголовок держится жёстче. */
+.programScrim {
+  position: absolute;
+  inset: 0;
+  background: var(--photo-scrim);
+}
+.programInner {
+  position: relative;
+  width: 100%;
+  padding-block: var(--space-12);
+}
+.programKicker {
+  display: block;
+  margin-bottom: var(--space-4);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--accent-strong);
+}
+.programTitle {
+  font-size: var(--display-l);
+  font-weight: var(--weight-black);
+  line-height: var(--leading-none);
+  letter-spacing: var(--tracking-tight);
+}
+.programText {
+  max-width: 52ch;
+  margin-top: var(--space-6);
+  color: var(--text-secondary);
+}
+.programActions { margin-top: var(--space-8); }
+
+/* ---------- Крупный текстовый блок (контакты) ---------- */
+.bigline {
+  font-size: var(--display-l);
+  font-weight: var(--weight-black);
+  line-height: var(--leading-none);
+  letter-spacing: var(--tracking-tight);
+  text-wrap: balance;
+}
+.biglineMuted { color: var(--text-muted); }
+.bigline a:hover { color: var(--accent-strong); }
+
+/* ---------- Подпись клуба во всю ширину подвала ----------
+   Строка должна упираться в оба края при любой длине названия и любой
+   ширине экрана. Кегль в vw это не даёт: «kazakhstantopteam» вдвое длиннее
+   «thedojonyc» из референса и уезжает за край. SVG с textLength растягивает
+   надпись ровно по ширине блока и от длины слова не зависит. */
+.wordmark {
+  display: block;
+  width: 100%;
+  margin-top: var(--space-16);
+  overflow: hidden;
+}
+.wordmarkText {
+  font-family: var(--font-display);
+  font-weight: var(--weight-black);
+  text-transform: lowercase;
+  fill: var(--surface-raised);
+  letter-spacing: -0.04em;
+}

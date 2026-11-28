@@ -1,0 +1,52 @@
+.grid {
+  display: grid;
+  gap: var(--space-4);
+  margin-top: var(--space-12);
+}
+@media (min-width: 768px) {
+  .grid { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+}
+
+.planFree { border-color: var(--accent-dim); }
+
+.planName {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  text-transform: uppercase;
+}
+.planPrice {
+  margin-top: var(--space-4);
+  font-family: var(--font-display);
+  font-size: var(--display-m);
+  font-weight: var(--weight-bold);
+}
+.planMeta {
+  margin-top: var(--space-2);
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+.planText {
+  margin-top: var(--space-4);
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+
+.ask {
+  display: grid;
+  gap: var(--space-8);
+  margin-top: var(--space-24);
+  align-items: start;
+}
+@media (min-width: 768px) {
+  .ask { grid-template-columns: 1fr 1fr; gap: var(--space-16); }
+}
+.askTitle {
+  font-size: var(--display-m);
+  text-transform: uppercase;
+}
+.askText {
+  margin-top: var(--space-4);
+  color: var(--text-secondary);
+}

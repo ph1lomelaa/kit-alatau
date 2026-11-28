@@ -1,0 +1,42 @@
+.grid {
+  display: grid;
+  gap: var(--space-4);
+  margin-top: var(--space-12);
+}
+@media (min-width: 768px) {
+  .grid { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+}
+
+.groupMeta {
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--accent-strong);
+}
+.groupName {
+  margin-top: var(--space-3);
+  font-size: var(--text-xl);
+  text-transform: uppercase;
+}
+.groupAge {
+  margin-top: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+.groupText {
+  margin-top: var(--space-4);
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+
+.belts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-12);
+}
+.beltsNote {
+  margin-top: var(--space-6);
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}

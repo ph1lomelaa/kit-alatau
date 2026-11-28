@@ -1,0 +1,99 @@
+/* Hero. Приём референса: фотография во всю ширину, композиция по центру,
+   гигантский заголовок капсом с трекингом −0.05em, один CTA.
+   Блок инверсный (класс .inverted из токенов): текст лежит на фото. */
+
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+}
+
+/* Слот под снимок зала. До съёмки — фактура, а не чужое фото.
+   Съёмка зала по плану идёт первой задачей (раздел 13). */
+.media {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(115% 85% at 50% 8%, #2a2a2a 0%, #050505 68%),
+    repeating-linear-gradient(115deg, transparent 0 32px, rgb(255 255 255 / 0.03) 32px 64px);
+}
+.media[style*='--photo'] {
+  background-image: var(--photo);
+  background-size: cover;
+  background-position: center;
+}
+.media::after {
+  content: 'ФОТО ЗАЛА';
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding-bottom: 40vh;
+  font-size: var(--text-xs);
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.3em;
+  color: rgb(255 255 255 / 0.09);
+}
+.media[style*='--photo']::after { content: none; }
+
+/* Референс кладёт поверх фото ровную заливку rgba(0,0,0,.5), без градиента. */
+.scrim {
+  position: absolute;
+  inset: 0;
+  background: var(--photo-scrim);
+}
+
+.content {
+  position: relative;
+  padding-block: var(--space-24);
+}
+
+.eyebrow {
+  display: block;
+  margin-bottom: var(--space-8);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.title {
+  font-size: var(--display-xl);
+  font-weight: var(--weight-black);
+  line-height: var(--leading-none);
+  letter-spacing: var(--tracking-tight);
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.lead {
+  max-width: 48ch;
+  margin: var(--space-8) auto 0;
+  font-size: var(--text-lg);
+  color: var(--text-secondary);
+  text-wrap: pretty;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  justify-content: center;
+  margin-top: var(--space-12);
+}
+
+.scroll {
+  position: absolute;
+  bottom: var(--space-8);
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
