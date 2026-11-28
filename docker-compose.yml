@@ -19,11 +19,34 @@ services:
       timeout: 3s
       retries: 10
 
+  # Разовый шаг перед API: миграции + справочники. Seed идемпотентный
+  # (обновляет по code/slug, ничего не удаляет), поэтому гоняется при каждом up.
+  # Когда цены и группы начнут править из админки — убрать seed отсюда,
+  # иначе он перезапишет правки значениями из JSON.
+  migrate:
+    image: ktt-club-api      # образ собирает сервис api; две сборки одного образа падают гонкой
+    pull_policy: never
+    container_name: ktt-migrate
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-ktt}:${POSTGRES_PASSWORD:-ktt}@db:5432/${POSTGRES_DB:-ktt}
+    volumes:
+      - ./api:/app
+    depends_on:
+      db:
+        condition: service_healthy
+    command: sh -c "alembic upgrade head && python -m seeds.load && python -m app.cli generate-sessions"
+    restart: "no"
+
   api:
     build: ./api
+    image: ktt-club-api
     container_name: ktt-api
     env_file:
-      - .env
+      - path: .env
+        required: false
     environment:
       DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-ktt}:${POSTGRES_PASSWORD:-ktt}@db:5432/${POSTGRES_DB:-ktt}
     ports:
@@ -31,8 +54,13 @@ services:
     volumes:
       - ./api:/app
     depends_on:
-      db:
-        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fs http://localhost:8000/health/db || exit 1"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
     command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
 
   web:
@@ -41,7 +69,7 @@ services:
       dockerfile: Dockerfile.dev
     container_name: ktt-web
     environment:
-      NEXT_PUBLIC_API_URL: http://localhost:8000
+      API_INTERNAL_URL: http://api:8000   # браузер ходит в /api/* на :3000, Next проксирует сюда
       WATCHPACK_POLLING: "true"
     ports:
       - "3000:3000"
@@ -50,7 +78,8 @@ services:
       - /app/node_modules      # контейнерные node_modules не затираются хостовыми
       - /app/.next
     depends_on:
-      - api
+      api:
+        condition: service_healthy
     command: npm run dev
 
 volumes:
