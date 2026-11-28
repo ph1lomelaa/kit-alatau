@@ -8,7 +8,7 @@ import re
 import uuid
 from datetime import date, datetime
 
-from pydantic import BaseModel, EmailStr, Field, field_validator
+from pydantic import BaseModel, EmailStr, Field, field_validator, model_validator
 
 from app.core.config import settings
 from app.models.enums import Role
@@ -38,10 +38,31 @@ class RegisterRequest(BaseModel):
     emergency_contact: str | None = None
     consent: bool = Field(description="Согласие на обработку персональных данных")
 
+    # Дисциплина и уровень (раздел 2 плана). Необязательны: без них ученик
+    # просто появится без пояса, а тренер запишет его в группу позже.
+    discipline_code: str | None = Field(default=None, max_length=32)
+    belt_code: str | None = Field(
+        default=None, max_length=32, description="Пояс, с которого пришёл; по умолчанию первый"
+    )
+    stripes: int = Field(default=0, ge=0, le=6)
+    # С какого времени в этом поясе — от неё считается «время в поясе».
+    belt_since: date | None = None
+
     @field_validator("phone")
     @classmethod
     def check_phone(cls, v: str) -> str:
         return _normalize_phone(v)
+
+    @model_validator(mode="after")
+    def belt_needs_discipline(self) -> "RegisterRequest":
+        if (self.belt_code or self.stripes or self.belt_since) and not self.discipline_code:
+            raise ValueError("Пояс указывается вместе с дисциплиной")
+        if self.belt_since is not None:
+            if self.belt_since > date.today():
+                raise ValueError("Дата получения пояса не может быть в будущем")
+            if self.birth_date is not None and self.belt_since < self.birth_date:
+                raise ValueError("Пояс получен раньше даты рождения — проверьте даты")
+        return self
 
     @field_validator("password")
     @classmethod
@@ -97,3 +118,14 @@ class StudentProfileOut(ORMModel):
 class MeResponse(BaseModel):
     user: UserOut
     profile: StudentProfileOut | None = None
+
+
+class GoogleLoginRequest(BaseModel):
+    credential: str = Field(min_length=1, max_length=8192)
+    phone: str | None = None
+    consent: bool = False
+
+    @field_validator("phone")
+    @classmethod
+    def check_phone(cls, value: str | None) -> str | None:
+        return _normalize_phone(value) if value is not None else None

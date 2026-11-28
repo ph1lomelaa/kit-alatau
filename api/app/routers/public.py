@@ -70,10 +70,16 @@ def list_plans(db: DbSession):
 
 
 @router.get("/belts", response_model=list[BeltOut])
-def list_belts(db: DbSession, kids: bool | None = None):
+def list_belts(db: DbSession, kids: bool | None = None, discipline: str | None = None):
+    """discipline — код дисциплины (bjj, grappling): линейка одной дисциплины,
+    нужна экрану выбора пояса при регистрации."""
     stmt = select(BeltRank).order_by(BeltRank.is_kids, BeltRank.order_index)
     if kids is not None:
         stmt = stmt.where(BeltRank.is_kids.is_(kids))
+    if discipline is not None:
+        stmt = stmt.join(Discipline, Discipline.id == BeltRank.discipline_id).where(
+            Discipline.code == discipline
+        )
     return db.scalars(stmt).all()
 
 

@@ -7,7 +7,7 @@ from sqlalchemy import Boolean, DateTime, Enum, ForeignKey, String, Text, Unique
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.core.db import Base
-from app.models.enums import CheckinMethod, Participation
+from app.models.enums import CheckinMethod, CheckinRequestStatus, Participation
 from app.models.mixins import Timestamps, UUIDPk
 
 
@@ -76,3 +76,33 @@ class GuestVisit(Base, UUIDPk, Timestamps):
     lead_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("leads.id", ondelete="SET NULL"))
     note: Mapped[str | None] = mapped_column(Text)
     visited_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+
+
+class CheckinRequest(Base, UUIDPk, Timestamps):
+    """«Я пришёл — камера не работает»: ученик просит отметить, тренер подтверждает.
+
+    Отдельно от attendance: до подтверждения человек не считается пришедшим,
+    иначе кнопка стала бы способом отметиться из дома.
+    """
+
+    __tablename__ = "checkin_requests"
+
+    session_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("class_sessions.id", ondelete="CASCADE"), nullable=False, index=True
+    )
+    student_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True
+    )
+    status: Mapped[CheckinRequestStatus] = mapped_column(
+        Enum(CheckinRequestStatus, name="checkin_request_status"),
+        default=CheckinRequestStatus.pending,
+        nullable=False,
+    )
+    participation: Mapped[Participation] = mapped_column(
+        Enum(Participation, name="participation", create_type=False),
+        default=Participation.training,
+        nullable=False,
+    )
+    resolved_by: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"))
+
+    __table_args__ = (UniqueConstraint("session_id", "student_id", name="uq_checkin_request_once"),)

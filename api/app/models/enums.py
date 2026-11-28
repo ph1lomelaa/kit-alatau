@@ -33,6 +33,12 @@ class CheckinMethod(str, enum.Enum):
     kiosk = "kiosk"
 
 
+class CheckinRequestStatus(str, enum.Enum):
+    pending = "pending"
+    approved = "approved"
+    rejected = "rejected"
+
+
 class Participation(str, enum.Enum):
     """Наблюдатель — травмированный: присутствовал, но не тренировался.
     Серия посещений не рвётся, часы на татами не растут."""

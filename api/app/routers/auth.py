@@ -1,11 +1,14 @@
 """Роутер авторизации. HTTP и куки — здесь, бизнес-логика — в services."""
 
+import secrets
+
 from fastapi import APIRouter, HTTPException, Request, Response, status
 
 from app.core.config import settings
 from app.core.deps import CurrentUser, DbSession
 from app.core.limiter import limiter
 from app.schemas.auth import (
+    GoogleLoginRequest,
     LoginRequest,
     MeResponse,
     RegisterRequest,
@@ -84,3 +87,41 @@ def me(user: CurrentUser):
         user=UserOut.model_validate(user),
         profile=StudentProfileOut.model_validate(profile) if profile else None,
     )
+
+
+@router.get("/google/config")
+def google_config(response: Response):
+    nonce = secrets.token_urlsafe(32)
+    response.set_cookie("ktt_google_nonce", nonce, httponly=True,
+                        secure=settings.cookie_secure, samesite="strict", max_age=600, path="/")
+    response.headers["Cache-Control"] = "no-store"
+    return {"client_id": settings.google_client_id, "nonce": nonce}
+
+
+@router.post("/google", response_model=TokenResponse)
+@limiter.limit("10/minute")
+def google_login(data: GoogleLoginRequest, request: Request, response: Response, db: DbSession):
+    if not settings.google_client_id:
+        raise HTTPException(status_code=503, detail="Вход через Google пока не настроен")
+    from google.auth.exceptions import TransportError
+    from google.auth.transport.requests import Request as GoogleRequest
+    from google.oauth2.id_token import verify_oauth2_token
+
+    nonce = request.cookies.get("ktt_google_nonce")
+    if not nonce:
+        raise HTTPException(status_code=401, detail="Обновите страницу и повторите вход через Google")
+    try:
+        claims = verify_oauth2_token(data.credential, GoogleRequest(), settings.google_client_id)
+    except ValueError:
+        raise HTTPException(status_code=401, detail="Не удалось подтвердить аккаунт Google")
+    except TransportError:
+        raise HTTPException(status_code=503, detail="Google недоступен. Попробуйте позже")
+    if (not claims.get("sub") or claims.get("email_verified") is not True
+            or not claims.get("email")
+            or not secrets.compare_digest(str(claims.get("nonce", "")), nonce)):
+        raise HTTPException(status_code=401, detail="Не удалось подтвердить аккаунт Google")
+    user = auth_service.authenticate_google(db, claims, data)
+    access, raw = auth_service.issue_tokens(db, user, request.headers.get("user-agent"))
+    _set_refresh_cookie(response, raw)
+    response.delete_cookie("ktt_google_nonce", path="/")
+    return _token_response(access)

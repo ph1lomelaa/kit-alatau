@@ -25,12 +25,26 @@ class Settings(BaseSettings):
     checkin_secret: str = "change-me-too"
     checkin_token_ttl_sec: int = 40
     checkin_rotate_sec: int = 20
+    # Окно отметки: за сколько минут до начала можно отметиться и после
+    # скольких минут от начала отметка считается опозданием. До конца занятия
+    # отметиться можно всегда — опоздавший всё равно тренировался.
+    checkin_open_before_min: int = 30
+    checkin_late_after_min: int = 10
+    # На сколько дней вперёд держать сгенерированные занятия.
+    sessions_ahead_days: int = 14
+
+    # API стоит за прокси Next (/api/*): без X-Forwarded-For рейт-лимит видел бы
+    # всех пользователей как один IP контейнера web. Напрямую API наружу
+    # не публикуется — иначе заголовок можно подделать.
+    trust_forwarded_for: bool = True
 
     cookie_secure: bool = False
     cookie_domain: str | None = None
     refresh_cookie_name: str = "ktt_refresh"
 
     cors_origins: str = "http://localhost:3000"
+
+    google_client_id: str = ""
 
     password_min_length: int = 8
 

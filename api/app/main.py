@@ -9,14 +9,15 @@ from slowapi.middleware import SlowAPIMiddleware
 
 from app.core.config import settings
 from app.core.limiter import limiter
-from app.routers import auth, health, public
+from app.routers import admin, auth, checkin, health, me, public
 
 app = FastAPI(
     title=settings.app_name,
     version="0.1.0",
     description=(
         "API клуба Kazakhstan Top Team: витрина, кабинет ученика, панель тренера.\n\n"
-        "Спринт 0: авторизация, схема БД, справочники."
+        "Спринт 2: кабинет ученика (профиль, пояс и путь к следующему, группы, "
+        "расписание, история тренировок) и основа панели тренера."
     ),
     docs_url="/docs",
     openapi_url="/openapi.json",
@@ -39,6 +40,9 @@ app.add_middleware(
 app.include_router(health.router)
 app.include_router(auth.router)
 app.include_router(public.router)
+app.include_router(me.router)
+app.include_router(admin.router)
+app.include_router(checkin.router)
 
 
 @app.exception_handler(ValueError)

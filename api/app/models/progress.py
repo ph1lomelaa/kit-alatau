@@ -65,6 +65,12 @@ class Promotion(Base, UUIDPk, Timestamps):
         ForeignKey("testing_events.id", ondelete="SET NULL"), index=True
     )
     note: Mapped[str | None] = mapped_column(Text)
+    # Пояс со слов ученика при регистрации — засчитывается сразу, но тренер
+    # видит пометку и может поправить. После правки флаг снимается.
+    self_reported: Mapped[bool] = mapped_column(
+        Boolean, default=False, server_default="false", nullable=False
+    )
+    edited_by: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"))
 
     to_belt: Mapped["BeltRank"] = relationship(foreign_keys=[to_belt_id])
     from_belt: Mapped["BeltRank | None"] = relationship(foreign_keys=[from_belt_id])

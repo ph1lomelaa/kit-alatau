@@ -17,6 +17,7 @@ class User(Base, UUIDPk, Timestamps):
     role: Mapped[Role] = mapped_column(Enum(Role, name="role"), nullable=False, default=Role.student)
     phone: Mapped[str] = mapped_column(String(32), unique=True, index=True, nullable=False)
     email: Mapped[str | None] = mapped_column(String(255), unique=True, index=True)
+    google_sub: Mapped[str | None] = mapped_column(String(255), unique=True)
     password_hash: Mapped[str] = mapped_column(String(255), nullable=False)
     full_name: Mapped[str] = mapped_column(String(160), nullable=False)
     birth_date: Mapped[date | None] = mapped_column(Date)

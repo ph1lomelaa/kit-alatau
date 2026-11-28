@@ -4,7 +4,7 @@ Alembic видит таблицу только если её модуль имп
 поэтому все модели собраны здесь, а env.py импортирует один этот пакет.
 """
 
-from app.models.attendance import Attendance, CheckinToken, GuestVisit
+from app.models.attendance import Attendance, CheckinRequest, CheckinToken, GuestVisit
 from app.models.comms import Announcement, Lead, Notification
 from app.models.membership import Membership, Plan
 from app.models.progress import (
@@ -27,6 +27,7 @@ __all__ = [
     "Announcement",
     "Attendance",
     "BeltRank",
+    "CheckinRequest",
     "CheckinToken",
     "ClassSession",
     "Competition",
